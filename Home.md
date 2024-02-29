@@ -3,4 +3,16 @@
 
 Asennushakemisto: `C:\Program Files\Microsoft SQL Server\`
 
-Asennuskerran (instance) nimi: `SQLExpress`
+Asennuskerran (instance) nimi: `SQLExpress`, ID `SQLEXPRESS`
+
+Tietokantapalvelimen komponentit käyttävät oletuspalvelutilejä (service account).
+
+Aakkostusasetus on `Finnish_Swedish_CI_AS`.
+
+SQL Server Administrator tunnus `sa` aktivoitu, salasana `Q2werty`.
+
+| Hakemisto | Polku |
+| --- | --- |
+Data | `C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\Data`
+Transaktioloki | `C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\Data`
+Varmuuskopiot | C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\Backup
