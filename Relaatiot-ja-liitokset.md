@@ -81,3 +81,4 @@ Yleisin tyyppi , haluamme tiedot kaikista työntekijöistä, joille on merkitty 
 SELECT Sukunimi, Etunimi, Puhelinnumero
 FROM Tyontekija INNER JOIN Liittyma ON
 Tyontekija.TyöntekijäID = Liittyma.TyontekijaID
+---
