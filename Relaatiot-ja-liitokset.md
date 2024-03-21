@@ -63,4 +63,21 @@ Relaatiot vaikuttavat tietojen syöttöön, päivittämiseen ja poistamiseen. Va
 
 Liitokset voidaan korvata oikean tulosjoukon (Result set) saamiseksi korvata myös sopivilla WHERE-ehdoilla, mutta liitoksia käyttämällä saadaan parempi suorituskyky.
 
+## Ristiliitos
+Jos liitosehtoa tai WHERE-ehtoja ei määritellä saadaan ristiliitos, jossa on taulujen rivimäärien tulon verran tietoja.
 
+```tsql
+-- Liitosehto puuttuu -> CROSS JOIN
+SELECT Sukunimi, Etunimi, Puhelinnumero
+FROM Tyontekija, Liittyma
+---
+
+## SISÄLIITOS
+Yleisin tyyppi , haluamme tiedot kaikista työntekijöistä, joille on merkitty puhelinnumero `liittymä`-tauluun
+
+```tsql
+-- Sisäliitos taulujen välillä
+
+SELECT Sukunimi, Etunimi, Puhelinnumero
+FROM Tyontekija INNER JOIN Liittyma ON
+Tyontekija.TyöntekijäID = Liittyma.TyontekijaID
