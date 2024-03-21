@@ -32,7 +32,26 @@ Monta-moneen-relaatiot ovat mahdollisia ja jopa sallittuja monissa SQL-toteutuks
 ![image](https://github.com/jannatuovinen/SQLServerAsennus/assets/156067718/3fa9f88b-67eb-4269-af8b-2b9c140ec7f7)
 
 
-Kuvassa on määritelty monta-moneen liitos. Todellisuudessa samaa puhelinnumeroa ei voi kirjoittaa `liittymä`-tauluun toistamiseen, koska se on oltava taulun perusavaintietona ainutkertainen. Yhtenä ratkaisuna voisi tehdä siten, että perusavain muodostuisi puhelinnumerosta ja työntekijäID:sta. Yleisin ratkaisu on kuitenkin tehdä uusi taulu `Puhelimen käyttäjä`, joka käyttää viiteavaimina sekä `Puhelinnumero`a, että `Työntekijä`ID:tä.
+Kuvassa on määritelty monta-moneen liitos. Todellisuudessa samaa puhelinnumeroa ei voi kirjoittaa `liittymä`-tauluun toistamiseen, koska se on oltava taulun perusavaintietona ainutkertainen. Yhtenä ratkaisuna voisi tehdä siten, että perusavain muodostuisi puhelinnumerosta ja työntekijäID:sta. Yleisin ratkaisu on kuitenkin tehdä uusi taulu `Liittymän käyttäjä`, joka käyttää viiteavaimina sekä `Puhelinnumero`a, että `Työntekijä`ID:tä.
 
 ![image](https://github.com/jannatuovinen/SQLServerAsennus/assets/156067718/263abfef-ee6e-4cc7-9358-ec072f15a1ed)
+
+Taulussa tiedot ovat viiteavaimina, jolloin alkuperäisten taulujen perusavainrakennetta ei tarvinnut muuttaa. Jos tauluissa on syötettyjä tietoja, perusavainmuutokset eivät yleensä enää onnistu.
+
+## Viite-eheys
+Relaatioiden avulla on tarkoitus ylläpitää tietojen oikeellisuutta eli viite-eheyttä (refential intergity) tietokannassa. Perus-viiteavain-pari estää sellaisen tiedon käyttämisen viiteavaimena, jota ei löydy perusavaimen taulusta. Tämä on tärkeää tietoja syötettäessä  (INSERT). Päivitystä (UODATE) ja poistoja varten voidaan tehdä lisäasetuksia, joiden avulla perusavaimen muutos tai poisto päivittyy automaattisesti viiteavaimeen.
+
+![image](https://github.com/jannatuovinen/SQLServerAsennus/assets/156067718/786b345f-d5d3-4150-b316-52b36255290d)
+
+* `Cascade` (vyörytys): perusavaimen muutokset vaikuttavat viiteavaimeen
+* `No Action` viiteavain jää ennalleen
+* `Restrict`: Jos tietoa on käytetty viiteavaimena, sitä ei voi muuttaa tai poistaa.
+* `Set Null`: Poistetaan viiteavaimen arvo asettamalla se tyhjäksi
+* `Set Default`: Asetetaan viiteavaimen arvoksi sille määritelty oletusarvo
+
+Taulun tietojen pakollisuus vaikuttaa oleellisesti siihen, mitä vaihtoehtoja voi valita.
+
+# Liitosehdot
+Relaatiot vaikuttavat tietojen syöttöön, päivittämiseen ja poistamiseen. Vastaavasti tietojen hakemiseen (SELECT) halutaan vaikuttaa määrittelemällä liitosehtoja (JOIN). SQL Server luo liitosehtoja automaattisesti relaatioiden perusteella helpottaen ohjelmoijan työtä. Muissa tietokannan hallintajärjestelmissä näin ei tehdä, vaan ohjelmoija joutuu määrittelemään liitosehdot käsin.
+
 
