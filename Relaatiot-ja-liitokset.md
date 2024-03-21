@@ -94,3 +94,19 @@ INNER JOIN Liittymatyyppi ON Liittyma.LiittymatyyppiID = Liittymatyyppi.Liittyma
 
 ## Vasen ja oikea ulkoliitos
 Sisäliitos näyttää vain ne rivit, joissa vastinkenttien arvot ovat samat, jos tarvitaan luettelo kaikista työntekijöistä ja heidän numeroistaan, myös puhelimettomista se tehtäisiin seuraavasti:
+
+-- Vasen ulkoliitos
+SELECT Sukunimi, Etunimi, Puhelinnumero
+FROM Tyontekija LEFT JOIN Liittyma ON
+Tyontekija.TyöntekijäID = Liittyma.TyontekijaID
+
+SQL Server tukee muotoa `LEFT JOIN`, jolloin `OUTER`-sanan voi jättää pois. Koska koodissa `Työntekijä`-taulu on `Liittymä`-taulun vasemmalla puolella, käytetään `LEFT JOIN`-liitosta.
+
+## SQL-Server ei tue luonnollista liitosta. Joissakin muissa SQL-murteissa, (esim. PostgreSQL) se on tuettu. Jos tauluissa on saman nimisiä sarakkeita, niistä tulee automaattisesti sisäliitosta vastaava ehto.
+
+```sql
+-- Luonnollinen liitos
+SELECT Sukunimi, Etunimi, Puhelinnumero
+FROM Tyontekija NATURAL JOIN Liittyma
+
+Luonnollisen liitoksen käyttämistä pidetään yleisesti huonona ohjelmointitapana
