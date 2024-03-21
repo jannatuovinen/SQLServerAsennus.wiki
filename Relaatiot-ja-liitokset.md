@@ -13,6 +13,8 @@ Ylläolevassa kuvassa on yksi-moneen-relaatio `Työntekijä`-taulun ja `Liittym�
 
 ![image](https://github.com/jannatuovinen/SQLServerAsennus/assets/156067718/e9de9796-14a0-4f00-97af-0ec4708629f6)
 
+Yhdistämisen jälkeen tilanne on tämä:
+
 Avain kuvaa yhtä ja äärettömän merkki monta.
 
 ## Yksi-yhteen relaatio
