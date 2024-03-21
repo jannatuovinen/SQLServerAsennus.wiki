@@ -77,8 +77,20 @@ Yleisin tyyppi , haluamme tiedot kaikista työntekijöistä, joille on merkitty 
 
 ```tsql
 -- Sisäliitos taulujen välillä
-
 SELECT Sukunimi, Etunimi, Puhelinnumero
 FROM Tyontekija INNER JOIN Liittyma ON
 Tyontekija.TyöntekijäID = Liittyma.TyontekijaID
----
+```
+Taulujen määrää voi halutessaan kasvattaa määrittelemällä lisää liitosehtoja:
+
+```tsql
+-- Sisäliitos taulujen välillä
+
+SELECT Sukunimi, Etunimi, Puhelinnumero
+FROM Tyontekija INNER JOIN Liittyma ON
+Tyontekija.TyöntekijäID = Liittyma.TyontekijaID 
+INNER JOIN Liittymatyyppi ON Liittyma.LiittymatyyppiID = Liittymatyyppi.LiittymatyyppiID
+```
+
+## Vasen ja oikea ulkoliitos
+Sisäliitos näyttää vain ne rivit, joissa vastinkenttien arvot ovat samat, jos tarvitaan luettelo kaikista työntekijöistä ja heidän numeroistaan, myös puhelimettomista se tehtäisiin seuraavasti:
